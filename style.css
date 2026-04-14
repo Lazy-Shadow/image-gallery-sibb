@@ -14,7 +14,7 @@ body {
 header {
     text-align: center;
     padding: 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: green;
     color: white;
     margin-bottom: 2rem;
 }
@@ -29,6 +29,269 @@ header p {
     opacity: 0.9;
 }
 
+.header-nav {
+    margin-top: 1rem;
+}
+
+.header-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.header-btn:hover,
+.header-btn.active {
+    background: white;
+    color: green;
+}
+
+.section {
+    display: none;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+main.active-section,
+.section.active-section {
+    display: block;
+}
+
+#weather {
+    text-align: center;
+    padding: 2rem;
+}
+
+.weather-container {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.weather-location {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.weather-main {
+    margin-bottom: 2rem;
+}
+
+.weather-temp {
+    font-size: 4rem;
+    font-weight: bold;
+    color: green;
+}
+
+.weather-condition {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.weather-detail {
+    text-align: center;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: green;
+}
+
+.weather-hourly {
+    text-align: left;
+    margin-top: 2rem;
+}
+
+.hourly-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.hourly-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.hourly-scrolling {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.hourly-scrolling .hourly-item {
+    min-width: 80px;
+    flex-shrink: 0;
+    text-align: center;
+    background: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+#forecast-72 {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+#forecast-72 .hourly-item {
+    min-width: 90px;
+    flex-shrink: 0;
+    text-align: center;
+    background: #e8f5e9;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #4caf50;
+}
+
+.forecast-days {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.forecast-days .hourly-item {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 3px solid #4caf50;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+
+.hourly-item {
+    background: #f0f0f0;
+    padding: 0.8rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.hour-time {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.hour-temp {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: green;
+}
+
+.hour-desc {
+    display: block;
+    font-size: 0.7rem;
+    color: #666;
+}
+
+.hour-hum {
+    display: block;
+    font-size: 0.7rem;
+    color: #888;
+}
+
+@media (max-width: 600px) {
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hourly-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+#map {
+    height: 500px;
+}
+
+.map-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.map-search,
+.weather-search {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+#map-search,
+#weather-search {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 0 0 5px 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.search-dropdown.active {
+    display: block;
+}
+
+.search-item {
+    padding: 0.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.search-item:hover {
+    background: #f0f0f0;
+}
+
 #gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -36,6 +299,46 @@ header p {
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 1rem;
+}
+
+.mission-header {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem 0;
+    margin-bottom: 1rem;
+}
+
+.mission-header h1 {
+    font-size: 2.5rem;
+    color: green;
+    margin-bottom: 1rem;
+}
+
+.mission-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.mission-btn {
+    background: green;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.mission-btn:hover {
+    background: darkgreen;
+}
+
+#gallery.hidden,
+#weather.hidden,
+#map.hidden {
+    display: none;
 }
 
 .gallery-item {
@@ -108,7 +411,10 @@ header p {
 }
 
 .modal-content {
-    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: block;
     width: 90%;
     max-width: 900px;
@@ -122,6 +428,65 @@ header p {
     to {transform: scale(1);}
 }
 
+#mission-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://scontent-mnl3-3.xx.fbcdn.net/v/t39.30808-6/484458276_1281233120447179_7887286499949770264_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHB7CN6Gw2cV36oLSC8MDxGQPaW6V1NoMFA9pbpXU2gwYazDiK_r3HclQENV2Avf-nOJznX5o90-ghufjqly-EW&_nc_ohc=g4PcSX-7I-sQ7kNvwENQwUt&_nc_oc=Ado0V44pU7oQcyDNHJU0U1AnROxFKkPUdmZ-9gNrVUzJALQXvh9GRMvKKhEQIeOZALw&_nc_zt=23&_nc_ht=scontent-mnl3-3.xx&_nc_gid=dJQLafQ1-pRhuZ9gV5vBKQ&_nc_ss=7a3a8&oh=00_Af3cCwNhwNbZUpm3ryr_lcXTHH_ABlz5NscyDWjQ6wGRuA&oe=69E3C18E');
+    background-size: cover;
+    background-position: center;
+    animation: fadeIn 0.3s;
+}
+
+#vision-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://scontent-mnl3-3.xx.fbcdn.net/v/t39.30808-6/484458276_1281233120447179_7887286499949770264_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeHB7CN6Gw2cV36oLSC8MDxGQPaW6V1NoMFA9pbpXU2gwYazDiK_r3HclQENV2Avf-nOJznX5o90-ghufjqly-EW&_nc_ohc=g4PcSX-7I-sQ7kNvwENQwUt&_nc_oc=Ado0V44pU7oQcyDNHJU0U1AnROxFKkPUdmZ-9gNrVUzJALQXvh9GRMvKKhEQIeOZALw&_nc_zt=23&_nc_ht=scontent-mnl3-3.xx&_nc_gid=dJQLafQ1-pRhuZ9gV5vBKQ&_nc_ss=7a3a8&oh=00_Af3cCwNhwNbZUpm3ryr_lcXTHH_ABlz5NscyDWjQ6wGRuA&oe=69E3C18E');
+    background-size: cover;
+    background-position: center;
+    animation: fadeIn 0.3s;
+}
+
+.mission-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 700px;
+    background: transparent;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.mission-content h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.mission-text {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.5);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
 .close {
     position: absolute;
     top: 20px;
@@ -131,10 +496,16 @@ header p {
     font-weight: bold;
     cursor: pointer;
     z-index: 1001;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 
 .close:hover {
     color: #bbb;
+}
+
+#mission-close {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 
 .nav {

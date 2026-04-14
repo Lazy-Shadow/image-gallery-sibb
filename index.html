@@ -3,81 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saint Joseph College of Baggao - Image Gallery</title>
+    <title>Saint Joseph College of Baggao</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <h1>Saint Joseph College of Baggao</h1>
-        <p>Explore our beautiful campus and community</p>
+        <nav class="header-nav">
+            <button id="btn-gallery" class="header-btn active">Gallery</button>
+            <button id="btn-weather" class="header-btn">Weather</button>
+            <button id="btn-map" class="header-btn">Map</button>
+        </nav>
     </header>
     
     <main id="gallery">
-        <div class="gallery-item">
-            <img src="images/campus1.jpg" alt="Main Campus Building" loading="lazy">
-            <div class="overlay">
-                <h3>Main Campus Building</h3>
-                <p>The heart of Saint Joseph College of Baggao</p>
+        <div class="mission-header">
+            <h1>SJCB Mission Vision</h1>
+            <div class="mission-buttons">
+                <button id="btn-mission" class="mission-btn">Mission</button>
+                <button id="btn-vision" class="mission-btn" data-target="vision-modal">Vision</button>
             </div>
         </div>
         <div class="gallery-item">
-            <img src="images/campus2.jpg" alt="Academic Hall" loading="lazy">
-            <div class="overlay">
-                <h3>Academic Hall</h3>
-                <p>Where knowledge and wisdom are nurtured</p>
-            </div>
+            <img src="images/campus1.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus3.jpg" alt="Student Community" loading="lazy">
-            <div class="overlay">
-                <h3>Student Community</h3>
-                <p>Our vibrant and dedicated student body</p>
-            </div>
+            <img src="images/campus2.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus4.jpg" alt="College Library" loading="lazy">
-            <div class="overlay">
-                <h3>College Library</h3>
-                <p>A treasure trove of knowledge and learning resources</p>
-            </div>
+            <img src="images/campus3.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus5.jpg" alt="Science Laboratories" loading="lazy">
-            <div class="overlay">
-                <h3>Science Laboratories</h3>
-                <p>State-of-the-art facilities for scientific discovery</p>
-            </div>
+            <img src="images/campus4.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus6.jpg" alt="Sports Field" loading="lazy">
-            <div class="overlay">
-                <h3>Sports Field</h3>
-                <p>Promoting physical fitness and teamwork</p>
-            </div>
+            <img src="images/campus5.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus7.jpg" alt="Chapel" loading="lazy">
-            <div class="overlay">
-                <h3>Chapel</h3>
-                <p>A place for spiritual reflection and prayer</p>
-            </div>
+            <img src="images/campus6.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus8.png" alt="Modern Classroom" loading="lazy">
-            <div class="overlay">
-                <h3>Modern Classroom</h3>
-                <p>Interactive learning environment</p>
-            </div>
+            <img src="images/campus7.jpg" alt="" loading="lazy">
         </div>
         <div class="gallery-item">
-            <img src="images/campus9.png" alt="Graduation Ceremony" loading="lazy">
-            <div class="overlay">
-                <h3>Graduation Ceremony</h3>
-                <p>Celebrating academic achievements</p>
-            </div>
+            <img src="images/campus8.png" alt="" loading="lazy">
+        </div>
+        <div class="gallery-item">
+            <img src="images/campus9.png" alt="" loading="lazy">
         </div>
     </main>
     
+    <section id="weather" class="hidden">
+        <div class="weather-container">
+            <div class="weather-search">
+                <input type="text" id="weather-search" placeholder="Search location..." autocomplete="off">
+                <div id="weather-dropdown" class="search-dropdown"></div>
+            </div>
+            <div class="weather-location" id="location">Loading location...</div>
+            <div class="weather-main">
+                <div class="weather-temp" id="temp">--°C</div>
+                <div class="weather-condition" id="condition">--</div>
+            </div>
+            <div class="weather-details">
+                <div class="weather-detail">
+                    <span class="detail-label">Humidity</span>
+                    <span class="detail-value" id="humidity">--%</span>
+                </div>
+                <div class="weather-detail">
+                    <span class="detail-label">Wind Speed</span>
+                    <span class="detail-value" id="wind">-- km/h</span>
+                </div>
+                <div class="weather-detail">
+                    <span class="detail-label">UV Index</span>
+                    <span class="detail-value" id="uv">--</span>
+                </div>
+                <div class="weather-detail">
+                    <span class="detail-label">Precipitation</span>
+                    <span class="detail-value" id="precip">--</span>
+                </div>
+            </div>
+
+            <div class="weather-hourly">
+                <div class="hourly-title">Next 72 Hours</div>
+                <div class="hourly-grid" id="forecast-72"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="map" class="hidden">
+        <div class="map-container">
+            <div class="map-search">
+                <input type="text" id="map-search" placeholder="Search location..." autocomplete="off">
+                <div id="map-dropdown" class="search-dropdown"></div>
+            </div>
+            <iframe id="map-iframe" width="100%" height="500" style="border:0;" loading="lazy"></iframe>
+        </div>
+    </section>
+    
+    <!-- Mission Modal -->
+    <div id="mission-modal" class="modal">
+        <span class="close" id="mission-close">&times;</span>
+        <div class="mission-content">
+            <h2>Mission</h2>
+            <p class="mission-text"><strong>SPIRITUALITY</strong> - To be witnesses of our faith by cultivating a spirituality rooted in the Word of God, nourished by the sacraments, and lived in humble, loving service, especially to the poor.</p>
+            <p class="mission-text"><strong>TRANSFORMATIVE EDUCATION</strong> - To provide Catholic education leading to a conversion that transforms persons and communities.</p>
+            <p class="mission-text"><strong>ADVOCACY</strong> - To uphold the principles of social justice, peace, truth and ecological stewardship towards an engaged citizenship.</p>
+            <p class="mission-text"><strong>RESEARCH</strong> - To foster a vibrant and stimulating culture of research</p>
+            <p class="mission-text"><strong>SYNODALITY</strong> - To promote a culture of care, dialogue, and collaboration among all the stakeholders as a dynamic participation in the life and mission of the Church</p>
+        </div>
+    </div>
+
+    <!-- Vision Modal -->
+    <div id="vision-modal" class="modal">
+        <span class="close" id="vision-close">&times;</span>
+        <div class="mission-content">
+            <h2>Vision</h2>
+            <p class="mission-text">SJCB, as a premier Catholic higher educational institution in Northern Philippines, is Christ-centered, inspired by the spirit of synodality that fosters communion and participation in the Church's evangelizing mission through transformative education.</p>
+        </div>
+    </div>
+
     <!-- Lightbox Modal -->
     <div id="lightbox" class="modal">
         <span class="close">&times;</span>
