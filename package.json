@@ -2,14 +2,7 @@
   "name": "image-gallery",
   "version": "1.0.0",
   "description": "Saint Joseph College of Baggao Image Gallery",
-  "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
-  },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^5.2.1"
-  }
+  "license": "ISC"
 }
